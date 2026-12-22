@@ -3,6 +3,7 @@
 Körning (från mappen Junestaden):
     python design/skarmdumpar.py nordrange            en bild
     python design/skarmdumpar.py alla                 alla fyra telefonbilder + delningsbilden
+    python design/skarmdumpar.py tvatt                tvättstugebokningens fyra skärmar (från demon)
     python design/skarmdumpar.py og                   bara delningsbilden
     python design/skarmdumpar.py epa --skriv          skriv direkt till public/img/ (annars till design/_ut/)
 
@@ -170,6 +171,59 @@ async def racer(p, tmp):
     await b.close()
 
 
+async def tvatt(p, tmp):
+    """Tvättstugebokningens fyra skärmar från den öppna demon (påhittade uppgifter). Ändrar inget i demon.
+
+    Demoraden och meddelanderutan döljs bara i den egna webbläsaren. Bilderna får inte visa namn på boende,
+    så bokningslistan filtreras på Uppegårdsvägen, där de första bokningarna saknar konto. Granska ändå bilderna."""
+    b = await p.chromium.launch(channel="msedge")
+
+    async def logga_in(roll):
+        ctx = await b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=3, is_mobile=True,
+                                  has_touch=True, locale="sv-SE", timezone_id="Europe/Stockholm")
+        sida = await ctx.new_page()
+        await gå_till(sida, "https://bokning-demo.rogberga-hsb.workers.dev/")
+        await sida.get_by_role("button", name=roll).first.click()
+        await sida.locator("nav a", has_text="Boka").last.wait_for(timeout=20000)
+        await sida.wait_for_timeout(2500)
+        return sida
+
+    async def foto(sida, namn):
+        await sida.evaluate("""() => {
+            document.querySelectorAll('[role=note]').forEach(e => { if (e.innerText.includes('Demo')) e.style.display = 'none'; });
+            document.querySelectorAll('[role=alert]').forEach(e => { if (e.innerText.includes('avbokats')) e.style.display = 'none'; });
+            document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); }""")
+        await sida.wait_for_timeout(500)
+        await sida.screenshot(path=str(tmp / namn))
+
+    boende = await logga_in("Boende")
+    # Boka: första dagen från och med i övermorgon med två lediga pass (visar både ledigt och upptaget)
+    await boende.locator("button[aria-label*='2 lediga pass']:not([aria-label*='du har'])").nth(1).click()
+    await boende.wait_for_timeout(1500)
+    await foto(boende, "tvatt-boka.png")
+    # Bokat: dagen med den egna bokningen
+    await boende.locator("button[aria-label*='du har en bokning']").first.click()
+    await boende.wait_for_timeout(1500)
+    await foto(boende, "tvatt-bokad.png")
+
+    styrelse = await logga_in("Styrelsen")
+    await styrelse.locator("nav a", has_text="Bokningar").last.click()
+    await styrelse.get_by_label("Tvättstuga", exact=True).select_option(label="Uppegårdsvägen")
+    await styrelse.wait_for_timeout(2000)
+    await foto(styrelse, "tvatt-bokningar.png")
+    # Spärr: formuläret fylls i men skickas inte
+    await styrelse.locator("nav a", has_text="Admin").last.click()
+    await styrelse.get_by_text("Spärrar och service").click()
+    await styrelse.get_by_label("Tvättstuga", exact=True).select_option(index=1)
+    await styrelse.get_by_label("Anledning").fill("Service av torktumlare")
+    await styrelse.wait_for_timeout(800)
+    await foto(styrelse, "tvatt-sparr.png")
+    await b.close()
+
+
+TVATT = ("tvatt-boka", "tvatt-bokad", "tvatt-sparr", "tvatt-bokningar")
+
+
 GAS_MS = 700  # hur länge gasen hålls inne innan bilden tas
 
 
@@ -177,8 +231,14 @@ async def delningsbild(p, mall, mål):
     """Ritar en mall (design/og*.html) i dubbel upplösning och skalar ned till 1200 x 630."""
     b = await p.chromium.launch(channel="msedge")
     sida = await b.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=2)
-    await sida.goto((ROOT / "design" / mall).as_uri(), wait_until="networkidle")
-    await sida.wait_for_timeout(1200)    # typsnitten (Google Fonts) ska hinna laddas
+    for _ in range(6):      # typsnitten (Google Fonts) laddas ibland inte, prova då igen
+        await sida.goto((ROOT / "design" / mall).as_uri(), wait_until="networkidle")
+        await sida.wait_for_timeout(1200)
+        if await sida.evaluate("[...document.fonts].some(f => f.family.includes('Instrument Serif') && f.status === 'loaded') && [...document.fonts].some(f => f.family.includes('Inter') && f.status === 'loaded')"):
+            break
+        await asyncio.sleep(3)
+    else:
+        raise SystemExit("Typsnitten från Google Fonts gick inte att ladda, så delningsbilden ritades inte.")
     tmp = os.environ.get("TEMP", ".") + "/ogtmp.png"
     await sida.screenshot(path=tmp)
     await b.close()
@@ -198,7 +258,7 @@ async def main(argv):
     skriv = "--skriv" in argv
     mål = [a for a in argv if not a.startswith("--")] or ["alla"]
     if "alla" in mål:
-        mål = list(TELEFON) + list(DELNING)
+        mål = list(TELEFON) + ["tvatt"] + list(DELNING)
     ut = IMG if skriv else UT_TEST
     ut.mkdir(parents=True, exist_ok=True)
     tmp = Path(os.environ.get("TEMP", ".")) / "skarmdumpar"
@@ -210,11 +270,15 @@ async def main(argv):
                 fn, png, webp = TELEFON[m]
                 await fn(p, tmp)
                 spara_telefonbild(tmp / png, ut / webp)
+            elif m == "tvatt":
+                await tvatt(p, tmp)
+                for namn in TVATT:
+                    spara_telefonbild(tmp / (namn + ".png"), ut / (namn + ".webp"))
             elif m in DELNING:
                 mall, fil = DELNING[m]
                 await delningsbild(p, mall, ut / fil)
             else:
-                raise SystemExit("Okänt mål: " + m + ". Välj bland: " + ", ".join(list(TELEFON) + list(DELNING)) + ", alla")
+                raise SystemExit("Okänt mål: " + m + ". Välj bland: " + ", ".join(list(TELEFON) + ["tvatt"] + list(DELNING)) + ", alla")
     if not skriv:
         print("Klart. Bilderna ligger i", ut, "(lägg dem i public/img/ för att använda dem, eller kör med --skriv).")
 

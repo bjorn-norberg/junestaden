@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- Mall för delningsbilden img/og-tvatt.jpg (1200 × 630) till sidan /tvattstuga. Behöver inte laddas upp.
      Rendera med: python design/skarmdumpar.py og-tvatt --skriv
-     Skärmarna är ägarens skärmdumpar (design/tvatt/, 600 × 689). -->
+     Skärmarna är public/img/tvatt-*.webp (skarmdumpar.py tvatt, 600 × 1298), så kör det målet först. -->
 <html lang="sv"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=block" rel="stylesheet">
 <style>
@@ -18,11 +18,11 @@ p { margin: 0; font: 400 24px/1.45 Inter, sans-serif; color: #c4cad3; }
   background: #f2efe8; color: #111; font: 600 21px Inter, sans-serif; }
 .demo svg { width: 18px; height: 18px; }
 .screens { position: absolute; left: 600px; top: 0; width: 600px; height: 630px; }
-.s { position: absolute; width: 290px; border: 6px solid #2a313c; border-radius: 22px; overflow: hidden; background: #f6f7f9;
+.s { position: absolute; width: 246px; border: 6px solid #2a313c; border-radius: 34px; overflow: hidden; background: #f6f7f9;
   box-shadow: 0 30px 60px -18px rgba(0,0,0,.85); }
 .s img { display: block; width: 100%; height: auto; }
-.s1 { left: 10px; top: 150px; }
-.s2 { left: 250px; top: 70px; z-index: 2; }
+.s1 { left: 20px; top: 128px; }
+.s2 { left: 296px; top: 52px; z-index: 2; }
 </style></head><body>
 <div class="brand">Junestaden<em>.se</em></div>
 <div class="text">
@@ -32,7 +32,7 @@ p { margin: 0; font: 400 24px/1.45 Inter, sans-serif; color: #c4cad3; }
   <div class="demo">Prova demon <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></div>
 </div>
 <div class="screens">
-  <div class="s s1"><img src="tvatt/bokad.png" alt=""></div>
-  <div class="s s2"><img src="tvatt/boka.png" alt=""></div>
+  <div class="s s1"><img src="../public/img/tvatt-bokad.webp" alt=""></div>
+  <div class="s s2"><img src="../public/img/tvatt-boka.webp" alt=""></div>
 </div>
 </body></html>

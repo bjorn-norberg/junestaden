@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://junestaden.se/tvattstuga">
 <meta property="og:title" content="Tvättstugebokning för HSB brf Rogberga">
 <meta property="og:description" content="Bokningsapp för föreningens två tvättstugor: bokning i mobilen för de boende och en egen vy för styrelsen.">
-<meta property="og:image" content="https://junestaden.se/img/og-tvatt.jpg?v=3">
+<meta property="og:image" content="https://junestaden.se/img/og-tvatt.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -434,10 +434,10 @@ footer a { color: inherit; }
 .back:hover, .back:focus-visible { color: var(--fg); }
 .case-hero { padding-top: 20px; max-width: 760px; }
 .case-hero .eyebrow { color: #5aa9ff; }
-.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 342px)); justify-content: center; column-gap: clamp(32px, 6vw, 88px); row-gap: clamp(28px, 3.4vw, 44px); margin: clamp(36px, 5vw, 56px) 0 0; padding: clamp(28px, 4vw, 44px); border: 1px solid var(--line); border-radius: 24px;
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2.2vw, 28px); margin: clamp(36px, 5vw, 56px) 0 0; padding: clamp(20px, 3vw, 36px); border: 1px solid var(--line); border-radius: 24px;
   background: radial-gradient(60% 90% at 50% 100%, color-mix(in srgb, #5aa9ff 16%, transparent), transparent 70%), var(--bg-2); }
 .gallery figure { margin: 0; }
-.gphone { aspect-ratio: 600 / 689; border: 5px solid var(--frame); border-radius: 18px; overflow: hidden; background: var(--frame); box-shadow: 0 24px 48px -16px rgba(0,0,0,.7); }
+.gphone { border: 5px solid var(--frame); border-radius: 26px; overflow: hidden; background: var(--frame); box-shadow: 0 24px 48px -16px rgba(0,0,0,.7); }
 .gphone img { display: block; width: 100%; height: auto; }
 .gallery figcaption { margin-top: 12px; text-align: center; font-size: 14px; line-height: 1.45; color: var(--muted); }
 .case-body { max-width: 720px; }
@@ -457,7 +457,7 @@ footer a { color: inherit; }
 .btn-ghost:hover, .btn-ghost:focus-visible { border-color: var(--muted); }
 .content p.demo-note { margin-top: 18px; font-size: 14px; color: var(--muted); max-width: 620px; }
 @media (max-width: 820px) {
-  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); padding: 20px; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; gap: clamp(16px, 4vw, 36px); padding: 20px; }
   .cols { grid-template-columns: 1fr; }
 }
 </style>
@@ -490,10 +490,10 @@ footer a { color: inherit; }
   </section>
 
   <section class="gallery" aria-label="Skärmbilder">
-    <figure><div class="gphone"><img src="img/tvatt-boka-skarm.webp" alt="Kalendern med tre lediga pass" width="600" height="689" decoding="async"></div><figcaption>Boka: lediga pass i tvättstugan på Västra vägen</figcaption></figure>
-    <figure><div class="gphone"><img src="img/tvatt-bokad-skarm.webp" alt="Ett bokat pass som visas som upptaget" width="600" height="689" decoding="async"></div><figcaption>Bokat: passet visas som upptaget och kan avbokas</figcaption></figure>
-    <figure><div class="gphone"><img src="img/tvatt-sparr-skarm.webp" alt="Styrelsens formulär för att spärra en dag" width="600" height="689" decoding="async"></div><figcaption>Styrelsen stänger av en dag för service</figcaption></figure>
-    <figure><div class="gphone"><img src="img/tvatt-bokningar-skarm.webp" alt="Styrelsens lista med bokningar" width="600" height="689" decoding="async"></div><figcaption>Styrelsens lista över alla bokningar</figcaption></figure>
+    <figure><div class="gphone"><img src="img/tvatt-boka.webp" alt="Kalendern med två lediga pass och ett upptaget" width="600" height="1298" decoding="async"></div><figcaption>Boka: strecken under dagarna visar vilka pass som är lediga</figcaption></figure>
+    <figure><div class="gphone"><img src="img/tvatt-bokad.webp" alt="Den egna bokningen markerad i mörkblått med knappen Avboka" width="600" height="1298" decoding="async"></div><figcaption>Bokat: det egna passet sticker ut och kan avbokas</figcaption></figure>
+    <figure><div class="gphone"><img src="img/tvatt-sparr.webp" alt="Styrelsens formulär för att spärra en dag" width="600" height="1298" decoding="async"></div><figcaption>Styrelsen stänger av en dag för service</figcaption></figure>
+    <figure><div class="gphone"><img src="img/tvatt-bokningar.webp" alt="Styrelsens lista med bokningar" width="600" height="1298" decoding="async"></div><figcaption>Styrelsens lista över alla bokningar</figcaption></figure>
   </section>
 
   <div class="case-body content">
@@ -508,9 +508,9 @@ footer a { color: inherit; }
       <h2>Vad den gör</h2>
       <div class="cols">
         <div class="col"><h3>För de boende</h3><ul>
-          <li>Logga in med e-post och eget lösenord</li><li>Se lediga pass i båda tvättstugorna</li><li>Boka och avboka, högst två bokningar åt gången</li><li>Se sina bokningar och få besked om styrelsen avbokat</li></ul></div>
+          <li>Logga in med e-post och eget lösenord</li><li>Se lediga pass i båda tvättstugorna</li><li>Boka och avboka, högst två bokningar åt gången</li><li>Avsluta ett pass i förtid, så blir resten av tiden ledig för andra</li><li>Se sina bokningar och få besked om styrelsen avbokat</li></ul></div>
         <div class="col"><h3>För styrelsen</h3><ul>
-          <li>Bjuda in boende och sköta konton</li><li>Se alla bokningar med lägenhet</li><li>Boka och avboka åt en lägenhet</li><li>Stänga av pass, dagar eller perioder för service</li></ul></div>
+          <li>Bjuda in boende och sköta konton</li><li>Se alla bokningar med lägenhet</li><li>Boka och avboka åt en lägenhet</li><li>Stänga av pass, dagar eller perioder för service</li><li>Mejla de berörda när en tid avbokas</li></ul></div>
       </div>
     </section>
     <section>

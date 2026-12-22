@@ -13,7 +13,7 @@ Tvättstugebokning och racingspelet Micro Racer '85.
 ## Struktur
 - `public/` – det som publiceras: sidorna ovan, ikoner, bilder, `robots.txt` och `sitemap.xml`
 - `src/worker.js` – en liten Cloudflare Worker för `/api/news` och `/api/rss` (nyhetsproxy till nyhetssidan `nyheter.junestaden.se`). Bara `/api/*` går till Workern, allt annat är statiska filer
-- `design/` – arbetsfiler som inte publiceras: mallarna för delningsbilderna (`og.html`, `og-tvatt.html`), originalskärmdumparna från bokningsappen (`tvatt/`), skriptet `skarmdumpar.py` och favikonförslagen
+- `design/` – arbetsfiler som inte publiceras: mallarna för delningsbilderna (`og.html`, `og-tvatt.html`), äldre skärmdumpar från bokningsappen (`tvatt/`, används inte längre), skriptet `skarmdumpar.py` och favikonförslagen
 
 ## Publicering
 Cloudflare (Workers med statiska filer) är kopplat till repot och publicerar automatiskt vid varje push till `main`.
@@ -31,11 +31,12 @@ Skriptet tar bilderna från de publicerade sajterna (kräver Python, `pip instal
 ```
 python design/skarmdumpar.py alla --skriv          # alla telefonbilder och delningsbilder
 python design/skarmdumpar.py racer --skriv         # bara Micro Racer
+python design/skarmdumpar.py tvatt --skriv         # de fyra bilderna från tvättstugebokningens demo
 python design/skarmdumpar.py og-tvatt --skriv      # bara delningsbilden för /tvattstuga
 ```
 
 Utan `--skriv` hamnar bilderna i `design/_ut/` så att de kan granskas först.
-Skärmdumparna från tvättstugebokningen tas inte automatiskt: de ligger i `design/tvatt/` och får inte visa riktiga boendes namn.
+Skärmdumparna från tvättstugebokningen tas från den öppna demon, aldrig från föreningens riktiga app, så att inga boendes namn syns.
 
 Höj `?v=` på `og:image` när en delningsbild byts (`index.html` och `om.html` för `og.jpg`, `tvattstuga.html` för `og-tvatt.jpg`)
 och kör sedan [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) på sidans adress.
