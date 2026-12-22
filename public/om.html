@@ -298,7 +298,6 @@ h2 {
 .quarters li[data-site="mangd"]     { --accent: #ffc21a; }
 .quarters li[data-site="epa"]       { --accent: #d4ff3a; }
 .quarters li[data-site="tvatt"]     { --accent: #5aa9ff; }
-.quarters li[data-site="racer"]     { --accent: #ff4fa3; }
 .kv-sub { font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 3vw, 30px); line-height: 1.15; margin: 30px 0 4px; }
 .kv-sub + p { margin: 0 0 12px; }
 .quarters a {
@@ -544,15 +543,11 @@ footer a { color: inherit; }
         </li>
       </ul>
       <h3 class="kv-sub">Lite utanför stan</h3>
-      <p>Två projekt som inte är verktyg för alla, men som hör till staden ändå.</p>
+      <p>Ett projekt som inte är ett verktyg för alla, men som hör till staden ändå.</p>
       <ul class="quarters">
         <li data-site="tvatt">
           <a href="/tvattstuga">Tvättstugebokning</a>
           <p>Föreningens tvättstugor fick lämna brickorna i tavlan. Nu bokar grannarna i mobilen, och ingen behöver leta efter nycklar och brickor.</p>
-        </li>
-        <li data-site="racer">
-          <a href="https://racer.junestaden.se">Micro Racer '85</a>
-          <p>Retroracing med sex banor, tre varv och en topplista. Kör av vägen på Polar Island, så hamnar du i havet.</p>
         </li>
       </ul>
       <div class="kvside">
@@ -563,7 +558,6 @@ footer a { color: inherit; }
         <img data-site="mangd" src="img/mangdkollen.webp" alt="" decoding="async" loading="lazy">
         <img data-site="epa" src="img/epa.webp" alt="" decoding="async" loading="lazy">
         <img data-site="tvatt" src="img/tvatt-boka.webp" alt="" decoding="async" loading="lazy">
-        <img data-site="racer" src="img/racer.webp" alt="" decoding="async" loading="lazy">
       </div>
       <p class="tlabel"><span class="ttag">Resa</span><span class="tname">Nordrange</span></p>
   
@@ -617,11 +611,10 @@ footer a { color: inherit; }
           <li><a href="https://epa.junestaden.se"><i style="background:#d4ff3a"></i>EPAkollen</a></li>
         </ul>
       </nav>
-      <nav aria-label="Fler projekt">
-        <h3>Fler projekt</h3>
+      <nav aria-label="Projekt">
+        <h3>Projekt</h3>
         <ul>
           <li><a href="/tvattstuga"><i style="background:#5aa9ff"></i>Tvättstugebokning</a></li>
-          <li><a href="https://racer.junestaden.se"><i style="background:#ff4fa3"></i>Micro Racer '85</a></li>
         </ul>
       </nav>
       <nav class="flinks" aria-label="Mer">
@@ -652,7 +645,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   var tag = tph.querySelector('.ttag'), namn = tph.querySelector('.tname');
   var META = { nordrange: ['Resa', 'Nordrange', '#1fc77a', '#09151f'], vvs: ['VVS', 'Formelkollen', '#ff8a3d', '#101c28'],
                mangd: ['Bygg', 'Mängdkollen', '#ffc21a', '#17191a'], epa: ['Resa', 'EPAkollen', '#d4ff3a', '#0e0c18'],
-               tvatt: ['Bokning', 'Tvättstugebokning', '#5aa9ff', '#f6f7f9'], racer: ['Spel', "Micro Racer '85", '#ff4fa3', '#2d6b2a'] };
+               tvatt: ['Bokning', 'Tvättstugebokning', '#5aa9ff', '#f6f7f9'] };
   var hover = null, visad = null, väntar = false;
   function visa(k) {
     if (visad === k) return; visad = k;

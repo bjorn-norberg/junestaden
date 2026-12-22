@@ -96,16 +96,6 @@
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "SEK" },
             "author": { "@id": "https://junestaden.se/#person" }
           }
-        },
-        {
-          "@type": "ListItem", "position": 5,
-          "item": {
-            "@type": "VideoGame", "name": "Micro Racer '85", "url": "https://racer.junestaden.se/",
-            "applicationCategory": "GameApplication", "operatingSystem": "Alla", "genre": "Racing",
-            "description": "Retroracing i webbläsaren med sex banor, tre varv och en gemensam topplista.",
-            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "SEK" },
-            "author": { "@id": "https://junestaden.se/#person" }
-          }
         }
       ]
     }
@@ -480,20 +470,23 @@ footer .wrap {
 .flinks a:hover, .flinks a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 640px) { .foot-rich .flinks { padding-top: 18px; } .flinks a { padding: 0 14px; } .foot-rich { column-gap: 20px; } .foot-rich li a { white-space: nowrap; } }
 
-/* Sektionen Fler projekt */
+/* Sektionen Ett projekt till */
 .card[data-site="tvatt"] { --accent: #5aa9ff; }
-.card[data-site="racer"] { --accent: #ff4fa3; }
 .card[data-site="tvatt"] .phone { background: #f6f7f9; }
 /* Tvättkortet: appen är ljus, så skärmen är dämpad mot den mörka sidan och tänds vid hover. */
 .card[data-site="tvatt"] { --glow: 12%; }
 .card[data-site="tvatt"] .shot { background: radial-gradient(70% 80% at 50% 100%, color-mix(in srgb, var(--accent) var(--glow), transparent), transparent 70%), var(--bg-2); }
 .card[data-site="tvatt"] .phone img { filter: brightness(.74) saturate(.85); transition: margin-top 1.9s cubic-bezier(.3,.1,.2,1), filter .5s; }
 .card[data-site="tvatt"]:hover .phone img, .card[data-site="tvatt"]:focus-visible .phone img { filter: none; }
-.card[data-site="racer"] .phone { background: #2d6b2a; }
 .projects.first { padding-bottom: clamp(48px, 6vw, 72px); }
 .sect-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding-top: clamp(28px, 4vw, 44px); margin-bottom: clamp(24px, 3vw, 36px); }
 .sect-head h2 { font-size: clamp(28px, 3.4vw, 38px); }
 .sect-head p { margin: 0; color: var(--muted); font-size: 15px; }
+/* Ensamt kort: telefonen i vänster kolumn och texten i höger, i linje med korten ovanför */
+.card.solo { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3.2vw, 44px); align-items: center; }
+.card.solo .meta { padding: 0 4px; }
+@media (min-width: 961px) { .card.solo h2 { font-size: 36px; } .card.solo .desc { font-size: 17px; margin-bottom: 18px; } .card.solo .url { font-size: 14px; } }
+@media (max-width: 640px) { .card.solo { gap: 14px; } .card.solo .url { display: block; margin-top: 10px; } }
 @media (max-width: 640px) { .sect-head { display: block; } .sect-head p { margin-top: 6px; font-size: 14px; } }
 </style>
 <script>
@@ -515,7 +508,7 @@ footer .wrap {
   <section class="hero">
     <p class="eyebrow reveal">Projekt</p>
     <h1 class="reveal">Webbverktyg för <em>bygg</em> och vardag.</h1>
-    <p class="lead reveal">Jag heter <a class="name" href="/om"><strong>Björn Norberg</strong></a> och studerar till VVS-ingenjör i Jönköping. Här samlar jag verktygen jag har byggt, och några andra projekt. Verktygen är gratis, kräver ingen inloggning och fungerar lika bra i mobilen som på datorn.</p>
+    <p class="lead reveal">Jag heter <a class="name" href="/om"><strong>Björn Norberg</strong></a> och studerar till VVS-ingenjör i Jönköping. Här samlar jag verktygen jag har byggt, och en bokningsapp för tvättstugor. Verktygen är gratis, kräver ingen inloggning och fungerar lika bra i mobilen som på datorn.</p>
   </section>
 
   <section class="projects first" aria-label="Projekt">
@@ -584,11 +577,11 @@ footer .wrap {
     </a>
   </section>
   <section class="sect-head" aria-labelledby="fler">
-    <h2 id="fler">Fler projekt</h2>
-    <p>Saker jag byggt för nytta och nöje.</p>
+    <h2 id="fler">Ett projekt till</h2>
+    <p>Byggt åt min bostadsrättsförening.</p>
   </section>
-  <section class="projects" aria-label="Fler projekt">
-    <a class="card reveal" data-site="tvatt" href="/tvattstuga">
+  <section class="projects" aria-label="Ett projekt till">
+    <a class="card solo reveal" data-site="tvatt" href="/tvattstuga">
       <div class="shot">
         <div class="phone"><img src="img/tvatt-boka.webp" alt="Tvättstugebokningen i mobilen: lediga och upptagna pass i tvättstugan på Västra vägen" width="600" height="1298" decoding="async" loading="lazy"></div>
       </div>
@@ -601,21 +594,6 @@ footer .wrap {
         <p class="desc">Bokningsapp för tvättstugorna i HSB brf Rogberga. De boende bokar tvättid i mobilen, och styrelsen sköter konton, avbokningar och avstängningar för service på samma ställe.</p>
         <p class="short">Bokningsapp för föreningens tvättstugor</p>
         <span class="url">Läs om projektet</span>
-      </div>
-    </a>
-    <a class="card reveal" data-site="racer" href="https://racer.junestaden.se">
-      <div class="shot">
-        <div class="phone"><img src="img/racer.webp" alt="Micro Racer '85 i mobilen: en röd racerbil passerar mållinjen i 90 km/h" width="600" height="1298" decoding="async" loading="lazy"></div>
-      </div>
-      <div class="meta">
-        <span class="tag">Spel</span>
-        <div class="meta-top">
-          <h2>Micro Racer '85</h2>
-          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-        </div>
-        <p class="desc">Retroracing i webbläsaren med sex banor, tre varv och en gemensam topplista. Spelas med tangentbord, handkontroll eller touch i mobilen.</p>
-        <p class="short">Racingspel i retrostil</p>
-        <span class="url">racer.junestaden.se</span>
       </div>
     </a>
   </section>
@@ -637,11 +615,10 @@ footer .wrap {
           <li><a href="https://epa.junestaden.se"><i style="background:#d4ff3a"></i>EPAkollen</a></li>
         </ul>
       </nav>
-      <nav aria-label="Fler projekt">
-        <h3>Fler projekt</h3>
+      <nav aria-label="Projekt">
+        <h3>Projekt</h3>
         <ul>
           <li><a href="/tvattstuga"><i style="background:#5aa9ff"></i>Tvättstugebokning</a></li>
-          <li><a href="https://racer.junestaden.se"><i style="background:#ff4fa3"></i>Micro Racer '85</a></li>
         </ul>
       </nav>
       <nav class="flinks" aria-label="Mer">

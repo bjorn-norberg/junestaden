@@ -1,12 +1,12 @@
 # Junestaden
 
 Startsidan för [junestaden.se](https://junestaden.se) som länkar till mina webbverktyg
-Nordrange, Formelkollen, Mängdkollen och EPAkollen. Under rubriken *Fler projekt* finns också
-Tvättstugebokning och racingspelet Micro Racer '85.
+Nordrange, Formelkollen, Mängdkollen och EPAkollen. Under rubriken *Ett projekt till* finns också
+en bokningsapp för tvättstugor.
 
 | Sida | Fil | Innehåll |
 |---|---|---|
-| [junestaden.se](https://junestaden.se) | `public/index.html` | Startsidan: verktygen, *Fler projekt* och sidfoten |
+| [junestaden.se](https://junestaden.se) | `public/index.html` | Startsidan: verktygen, *Ett projekt till* och sidfoten |
 | [/om](https://junestaden.se/om) | `public/om.html` | Om mig, med kvarteren (verktygen) och *Lite utanför stan* |
 | [/tvattstuga](https://junestaden.se/tvattstuga) | `public/tvattstuga.html` | Projektsida för bokningsappen till en bostadsrättsförenings tvättstugor, med skärmdumpar och länk till en öppen demo |
 
@@ -30,7 +30,6 @@ Skriptet tar bilderna från de publicerade sajterna (kräver Python, `pip instal
 
 ```
 python design/skarmdumpar.py alla --skriv          # alla telefonbilder och delningsbilder
-python design/skarmdumpar.py racer --skriv         # bara Micro Racer
 python design/skarmdumpar.py tvatt --skriv         # de fyra bilderna från tvättstugebokningens demo
 python design/skarmdumpar.py og-tvatt --skriv      # bara delningsbilden för /tvattstuga
 ```
