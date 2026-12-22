@@ -103,9 +103,10 @@ async def epa(p, tmp):
     await sida.add_style_tag(content=HIDE)
     await sida.wait_for_timeout(1500)
     await välj_första_förslag(sida, "from", "Jönköping")
-    await välj_första_förslag(sida, "to", "Gränna")
-    await sida.keyboard.press("Escape")
-    await sida.wait_for_timeout(8000)
+    # När båda fälten är ifyllda räknar EPAkollen ut rutten direkt och stänger förslagslistan, så här väljs inget i listan
+    await sida.fill("#to", "Gränna")
+    await sida.get_by_text("Kostar dig").first.wait_for(timeout=30000)
+    await sida.wait_for_timeout(5000)
     # Avresa 09:00 så att "Framme" blir en dagtid och inte "imorgon" när bilden tas sent på kvällen
     await sida.fill("#depart", "09:00")
     await sida.evaluate("document.activeElement && document.activeElement.blur()")   # släpp fokus så att fältet inte ser redigerat ut
@@ -138,6 +139,7 @@ async def mangd(p, tmp):
     await sida.wait_for_timeout(400)
     await sida.fill("#area", "25")
     await sida.fill("#thickness", "10")
+    await sida.evaluate("document.activeElement && document.activeElement.blur()")   # ingen gul ram runt fältet
     await sida.wait_for_timeout(1500)
     await sida.evaluate("(off) => { const r=document.querySelector('#area').getBoundingClientRect(); window.scrollTo(0, window.scrollY + r.top - off); }", 95)
     await sida.wait_for_timeout(1500)
